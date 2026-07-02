@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Survey Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #474343;
+      margin: 0.5px;
+      padding: 4px;
+    }
+
+    .container {
+      max-width: 550px;
+      margin: 0 auto;
+      background-color: #919393;
+      padding: 35px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(11, 2, 2, 0.2);
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      font-size: 18px;
+      color: #000000;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="email"],
+    input[type="tel"],
+    select {
+      width: 100%;
+      padding: 6px;
+      border: 3px solid #787878;
+      border-radius: 7px;
+      font-size: 16px;
+    
+    }
+
+    input[type="checkbox"] {
+      margin-right: 6;
+    }
+
+    button {
+      background-color: #0b6bd3;
+      color: #060101;
+      font-weight: bold;
+      border: none;
+      padding: 10px 20px;
+      font-size: 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-left: 5px;
+      margin-right: 5px;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+      padding: 10px;
+    }
+    
+  </style>
+<body>
+  <div class="container">
+    <h2>Survey Form</h2>
+    <form id="surveyForm">
+      <div class="form-group">
+        <label for="firstName">First Name:</label>
+        <input type="text" id="firstName" name="firstName" required>
+      </div>
+      <div class="form-group">
+        <label for="lastName">Last Name:</label>
+        <input type="text" id="lastName" name="lastName" required>
+      </div>
+      <div class="form-group">
+        <label for="dob">Date of Birth:</label>
+        <input type="date" id="dob" name="dob" required>
+      </div>
+      <div class="form-group">
+        <label for="country">Country:</label>
+        <select id="country" name="country" required>
+          <option value="India">India</option>
+          <option value="USA">USA</option>
+          <option value="Canada">Canada</option>
+          <option value="UK">UK</option>
+         
+          <option value="Australia">Australia</option>
+          <option value="China">China</option>
+          <option value="Afghanistan">Afghanistan</option>
+          <option value="Germany">Germany</option>
+          <option value="Bangladesh">Bangladesh</option>
+          <!-- Add more countries here -->
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Gender:</label>
+        <input type="checkbox" id="male" name="gender" value="Male"> Male
+        <input type="checkbox" id="female" name="gender" value="Female"> Female
+      </div>
+      <div class="form-group">
+        <label for="profession">Profession:</label>
+        <input type="text" id="profession" name="profession" required>
+      </div>
+      <div class="form-group">
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
+      </div>
+      <div class="form-group">
+        <label for="mobile">Mobile Number:</label>
+        <input type="tel" id="mobile" name="mobile" required>
+      </div>
+      <div class="form-group">
+        <button type="submit">Submit</button>
+        <button type="button" onclick="resetForm()">Reset</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    function resetForm() {
+      document.getElementById('surveyForm').reset();
+    }
+
+    document.getElementById('surveyForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const formData = new FormData(this);
+      let formValues = '';
+
+      for (const [key, value] of formData.entries()) {
+        formValues += `${key}: ${value}\n`;
+      }
+
+      alert("Survey Form Data:\n" + formValues);
+      resetForm();
+    });
+  </script>
+</body>
+</html>
